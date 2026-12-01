@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qanat Terraces — a saffron garden year</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Qanat Terraces</h1>
+        <p class="tagline">a saffron garden year</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chipDay">Day 1 · Spring</span>
+      <span class="chip" id="chipWeather">Sun</span>
+      <span class="chip gold" id="chipCoins">40 coins</span>
+      <span class="chip water" id="chipTank">Tank 60</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnMarket" type="button">Market</button>
+      <button id="btnSound" type="button">Sound on</button>
+      <button id="btnEndDay" type="button" class="primary">End day</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="gardenWrap">
+      <canvas id="garden" width="820" height="560" aria-label="Garden terraces"></canvas>
+      <div id="toast" role="status"></div>
+      <div id="dayFade"><span id="dayFadeText">Night falls on the terraces…</span></div>
+      <p id="hintLine">Click a bed to use the tool in hand. Keys 1–4 tools · Q/E seeds · Space apply · Enter end day.</p>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="calendarPanel">
+        <h2>Season calendar</h2>
+        <div id="calendarGrid"></div>
+        <p class="legend"><span class="dot sun"></span>sun <span class="dot rain"></span>rain <span class="dot heat"></span>heat <span class="dot frost"></span>frost</p>
+      </section>
+
+      <section class="panel" id="toolPanel">
+        <h2>Tool in hand</h2>
+        <div id="toolBelt"></div>
+        <div id="seedPicker"></div>
+      </section>
+
+      <section class="panel" id="inventoryPanel">
+        <h2>Seed &amp; harvest inventory</h2>
+        <div id="inventoryBody"></div>
+      </section>
+
+      <section class="panel" id="orderPanel">
+        <h2>Market orders</h2>
+        <div id="orderBody"></div>
+      </section>
+
+      <section class="panel" id="inspectorPanel">
+        <h2>Bed inspector</h2>
+        <div id="inspectorBody"></div>
+        <ul id="logList"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div class="overlay" id="titleOverlay">
+  <div class="card wide">
+    <h2>Qanat Terraces</h2>
+    <p class="card-sub">a saffron garden year</p>
+    <p>Three terraces, one qanat channel, and a 28-day year. Plant for the
+    season that is coming: mint pays fast, rice drinks deep, tea keeps giving,
+    and saffron planted in time crowns the autumn festival.</p>
+    <div id="almanac"></div>
+    <p class="howto">Tools 1–4 · seeds Q/E · move WASD/arrows · Space apply ·
+    Enter end day. Soil moisture and richness carry overnight; frost bites
+    tender crops in winter.</p>
+    <button id="btnBegin" type="button" class="primary big">Begin the garden year</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="marketOverlay">
+  <div class="card wide">
+    <h2>Market &amp; festival stall</h2>
+    <p class="card-sub" id="marketSub">Today's prices</p>
+    <div id="marketBody"></div>
+    <div id="marketOrders"></div>
+    <button id="btnCloseMarket" type="button" class="primary big">Back to the terraces</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="yearOverlay">
+  <div class="card wide">
+    <h2>The garden year ends</h2>
+    <p class="card-sub" id="yearRating">—</p>
+    <div id="yearStats"></div>
+    <p class="howto">Choose next year's first seeds, then begin again with
+    richer soil where you composted and the orders you learned to chase.</p>
+    <button id="btnNewYear" type="button" class="primary big">Begin a new garden year</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
